@@ -23,13 +23,12 @@ where supported.
 
 First identify the current host and confirm its target in the
 [Skills CLI supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help. **If your agent is missing from the list, try installing
-`calle` with your agent's own Skill installer or import interface.** Use that
-same method if CLI support is unclear or you cannot run the CLI.
+or available CLI help. If you cannot confirm the target or run the CLI, follow
+the [native Skill instructions](calle.md#install-the-source-or-zip).
 
 Prefer the Skills CLI when the host is supported,
 command execution is available, and Node.js with `npm` and `npx` is installed.
-Install the canonical standalone `calle` `1.0.7` Skill globally from the
+Install the canonical standalone `calle` Skill globally from the
 repository root:
 
 ```bash
@@ -50,12 +49,9 @@ For direct source installs, use the same user-level/global scope:
 npx skills add https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle -g -y --agent <agent>
 ```
 
-For the agent's own installer, follow the
-[complete Skill-directory instructions](calle.md#install-the-source-or-zip)
-for its supported source format.
-
-Follow the [calle guide](calle.md) for complete source or ZIP installation,
-interface selection, account connection and loaded-identity verification.
+Follow the [calle guide](calle.md) to verify the installed Skill. When the
+user asks to connect or use CALL-E, the same guide covers interface selection
+and account setup.
 Business operations and updates use the host facilities described there.
 
 ### CLI Compatibility Skill

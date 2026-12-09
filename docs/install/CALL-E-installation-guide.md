@@ -1,75 +1,61 @@
 # CALL-E Installation Guide
 
-Identify the current host and honor the user's explicit choice of integration.
+Honor the user's explicit choice of integration.
 
 ## Official CALL-E App for ChatGPT, Codex, and Dot
 
-For ChatGPT, Codex, and Dot, prefer the official
+On ChatGPT, Codex, or Dot, prefer the official
 [CALL-E app](https://chatgpt.com/plugins/plugin_asdk_app_6985b1b1d23081919592a355865b08c2?q=CALL-E)
-when the current chat or task supports it. Open the listing to install or
-connect it if needed.
-
-If the app is unavailable or the user requests the standalone `calle` Skill,
-follow the steps below on hosts that support standalone Skills.
+if supported. Open the listing to install or connect it. If unavailable or the
+user requests the standalone Skill, continue below.
 
 ## Step 1 Install
 
 <!-- sync-with: docs/install/calle.md#install-the-source-or-zip -->
 
-Install the standalone `calle` Skill listed on
-[skills.sh](https://skills.sh/calle-ai/call-e-integrations/calle).
-Prefer the Skills CLI when it supports the current host and command execution
-is available. Confirm the target using the
-[supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help. **If your agent is missing from the list, try installing
-`calle` with your agent's own Skill installer or import interface.** Use that
-same method if CLI support is unclear or you cannot run the CLI.
+Deliver `calle` to the user's personal Skill library. Use the Skills CLI only
+if you can run it and its [supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+or help explicitly lists this host. Otherwise, **download the
+[official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip)
+first**. If the latest release is for another product, get `calle.zip` from
+the most recently published stable `skills/calle@<version>` entry in the
+[official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
 
-For a supported host with Node.js, `npm` and `npx` available, install at
-user-level/global scope:
+If the host can share Skills in chat, use its built-in Skill creation or
+sharing workflow. Extract the complete `calle/` folder to the location that
+workflow expects, preserving every file. Use its attachment tool to present
+`calle/SKILL.md` from that folder as a Skill with its bundled files. Return
+the native **Add to my skills** card and leave the save button for the user.
+
+On hosts without in-chat Skill sharing, use the native importer. If only
+manual import is available, attach `calle.zip` and report the import as pending.
+
+For an importer that requires a GitHub directory, use
+[`skills/calle/`](https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle).
+For separate fields, select `skills/calle` in `CALLE-AI/call-e-integrations`.
+For folder uploads, use the complete extracted `calle/` folder.
+
+For a confirmed CLI target with Node.js, `npm` and `npx`, install the
+[listed Skill](https://skills.sh/calle-ai/call-e-integrations/calle) at
+user-level/global scope. Replace `<agent>` with the supported target identifier.
 
 ```bash
-npx -y skills add https://github.com/CALLE-AI/call-e-integrations --skill calle -g
+npx -y skills add https://github.com/CALLE-AI/call-e-integrations --skill calle -g --agent <agent>
 ```
 
-Select the current host's verified supported agent target.
+If delivery is blocked, report the pending step. When updating, preserve local
+edits, configuration and saved call records.
 
-For the agent's own installer, use the format it accepts, such as a repository
-URL with subdirectory selection, a Skill directory URL, or a complete folder or ZIP.
-Use an entry point for standalone Skills; plugin marketplace installation is
-a separate integration route.
+## Step 2 Load the saved Skill
 
-For an importer that accepts GitHub URLs of Skill directories, use the complete
-[`skills/calle/` directory](https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle).
-This directory URL points to the folder containing `SKILL.md`.
-An importer may not discover nested Skills from the repository root. If the
-host accepts folder or ZIP uploads instead, import the complete Skill directory
-with `SKILL.md` and all bundled references.
-
-If neither route is available to the Agent, provide confirmed user steps through
-the host's supported interface and report installation as pending. If the host
-cannot load Skills, report that limitation; downloading from GitHub alone does
-not install a usable Skill.
-
-Preserve local edits, configuration and saved call records when updating an
-existing installation.
-
-## Step 2 Load and Connect
-
-Reload or rediscover Skills, then read and follow the installed `calle/SKILL.md`
-before account setup. Use its MCP/API connection and verification instructions.
-
-Let the user complete any required browser login and consent. API Keys must be
-saved in supported private configuration; never request or paste them in chat.
+After saving, reload Skills and verify that `calle` and its references load
+from the installed source. Follow `calle/SKILL.md` for account setup only
+when asked to connect or use CALL-E.
 
 ## Step 3 Confirm
 
-Verify that `calle` is loaded from the installed source with its references
-available. Perform only authorized read-only checks of the selected connection;
-do not place a call as part of installation verification.
+Report save, load and connection status separately. An unclicked card means
+"awaiting save". Verify connections only with authorized read-only checks.
 
-Report installation, Skill loading and account connection separately. State any
-pending user actions, unsupported capabilities or unverified checks.
-
-For additional installation options, see the
-[detailed guide](https://raw.githubusercontent.com/CALLE-AI/call-e-integrations/main/docs/install/calle.md#install-the-source-or-zip).
+See the [detailed guide](https://raw.githubusercontent.com/CALLE-AI/call-e-integrations/main/docs/install/calle.md#install-the-source-or-zip)
+for other installation options.

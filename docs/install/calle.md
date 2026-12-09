@@ -6,7 +6,8 @@ host-managed OAuth MCP, including authorized setup of a missing connection.
 Before business writes, it can select direct HTTPS with an API Key when the
 host explicitly lacks MCP support or complete discovery confirms the required
 capability is missing. Missing connections, unloaded tools, authentication
-failure, or cancellation do not trigger fallback. The source metadata version is `1.0.7`.
+failure, or cancellation do not trigger fallback. The Skill's `SKILL.md`
+records its version in `metadata.version`.
 The directory, Skill name and display name are `calle`; invoke it as `$calle`.
 This is the canonical standalone Skill. The CLI executable and plugin-owned
 `calle` Skills have independent installation and release lifecycles.
@@ -48,8 +49,8 @@ with their original contents.
 Version checks compare numeric versions and do not offer downgrades. Existing
 `2.0.x` installations therefore do not receive automatic offers for `1.0.0` or
 later `1.x` versions. To move to this release sequence, explicitly install the
-complete `1.0.7` Skill using the source or ZIP procedure below, then reload the
-host and verify the loaded version. Preserve local edits, account configuration
+desired `1.x` release using its complete Skill directory or ZIP, then reload
+the host and verify the loaded version. Preserve local edits, account configuration
 and saved call records under the existing installation and rollback guidance.
 
 ## Delivery and validation scope
@@ -80,9 +81,8 @@ results do not establish acceptance of the canonical `calle` artifact.
 Identify the current host first. Prefer the Skills CLI when it supports that
 host and command execution is available. Confirm the target using the
 [upstream supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help. **If your agent is missing from the list, try installing
-`calle` with your agent's own Skill installer or import interface.** Use that
-same method if CLI support is unclear or you cannot run the CLI.
+or available CLI help. If you cannot confirm the target or run the CLI, use
+the native Skill instructions below.
 
 For a supported host, explicitly select the standalone `calle` entry from the
 official repository at user-level/global scope. The command requires Node.js
@@ -99,8 +99,17 @@ The [upstream skills commands](https://github.com/vercel-labs/skills/blob/main/d
 and [Skill directory guidance](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 describe repository discovery and local source installation.
 
-For the agent's own installer, use the format it accepts, such as a repository
-URL with subdirectory selection, a Skill directory URL, or a complete folder or ZIP.
+For the host's own installer, first download the
+[official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip).
+If the latest release is for another product, get `calle.zip` from the most recently
+published stable `skills/calle@<version>` entry in the [official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
+
+If the host shares Skills in chat, extract the complete `calle/` folder where
+its Skill creation or sharing workflow expects it. Present `calle/SKILL.md`
+with all bundled files through that workflow to return the **Add to my skills**
+card. Otherwise use the native importer, or attach the ZIP for manual import
+and report the import as pending.
+
 For installers with a separate subdirectory option, use
 `https://github.com/CALLE-AI/call-e-integrations` and select `skills/calle` with
 the host's supported subdirectory option. Verify the installed host's syntax
@@ -114,13 +123,13 @@ For an importer that accepts GitHub URLs of Skill directories, use the complete
 [`skills/calle/` directory](https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle).
 This directory URL points to the folder containing `SKILL.md`;
 an importer may not discover nested Skills from the repository root. Include
-`SKILL.md` and all bundled references when importing a folder or ZIP. A host
-that accepts ZIPs may import `dist/skills/calle.zip`; verify support in the
-actual host and do not invent a hosted ZIP URL.
+`SKILL.md` and all bundled references when importing a folder or ZIP.
 
 Install only into a location selected for this Skill, preserving local changes.
 Reload or rediscover Skills and verify that the loaded name is `calle` and its
-version matches the intended source.
+version matches the intended source. Report save, load and connection status
+separately. An unclicked card means "awaiting save". Follow the account setup
+instructions below when the user asks to connect or use CALL-E.
 
 The source is structured for skills.sh-compatible discovery. skills.sh is a
 distribution surface; it is not a runtime dependency or permission for the
