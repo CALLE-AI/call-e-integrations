@@ -21,7 +21,9 @@ Install the standalone `calle` Skill listed on
 Prefer the Skills CLI when it supports the current host and command execution
 is available. Confirm the target using the
 [supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help; shell access alone does not establish host support.
+or available CLI help. **If your agent is missing from the list, try installing
+`calle` with your agent's own Skill installer or import interface.** Use that
+same method if CLI support is unclear or you cannot run the CLI.
 
 For a supported host with Node.js, `npm` and `npx` available, install at
 user-level/global scope:
@@ -32,11 +34,8 @@ npx -y skills add https://github.com/CALLE-AI/call-e-integrations --skill calle 
 
 Select the current host's verified supported agent target.
 
-If the Skills CLI does not support the host, support cannot be confirmed, or
-command execution or the required CLI tooling is unavailable, use the host's
-own supported Skill installer or import interface to download and install the
-Skill instead. Follow its documented input format: a repository URL with
-subdirectory selection, a URL of a Skill directory, or a complete folder/ZIP.
+For the agent's own installer, use the format it accepts, such as a repository
+URL with subdirectory selection, a Skill directory URL, or a complete folder or ZIP.
 Use an entry point for standalone Skills; plugin marketplace installation is
 a separate integration route.
 

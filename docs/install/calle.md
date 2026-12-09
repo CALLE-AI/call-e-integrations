@@ -80,7 +80,9 @@ results do not establish acceptance of the canonical `calle` artifact.
 Identify the current host first. Prefer the Skills CLI when it supports that
 host and command execution is available. Confirm the target using the
 [upstream supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help; shell access alone does not establish host support.
+or available CLI help. **If your agent is missing from the list, try installing
+`calle` with your agent's own Skill installer or import interface.** Use that
+same method if CLI support is unclear or you cannot run the CLI.
 
 For a supported host, explicitly select the standalone `calle` entry from the
 official repository at user-level/global scope. The command requires Node.js
@@ -97,11 +99,8 @@ The [upstream skills commands](https://github.com/vercel-labs/skills/blob/main/d
 and [Skill directory guidance](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 describe repository discovery and local source installation.
 
-If the Skills CLI does not support the host, support cannot be confirmed, or
-command execution or the required CLI tooling is unavailable, use the host's
-own supported Skill installer or import interface to download and install the
-Skill instead. Follow its documented input format: a repository URL with
-subdirectory selection, a URL of a Skill directory, or a complete folder/ZIP.
+For the agent's own installer, use the format it accepts, such as a repository
+URL with subdirectory selection, a Skill directory URL, or a complete folder or ZIP.
 For installers with a separate subdirectory option, use
 `https://github.com/CALLE-AI/call-e-integrations` and select `skills/calle` with
 the host's supported subdirectory option. Verify the installed host's syntax
