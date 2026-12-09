@@ -99,17 +99,7 @@ The [upstream skills commands](https://github.com/vercel-labs/skills/blob/main/d
 and [Skill directory guidance](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 describe repository discovery and local source installation.
 
-For the host's own installer, first download the
-[official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip).
-If the latest release is for another product, get `calle.zip` from the most recently
-published stable `skills/calle@<version>` entry in the [official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
-
-If the host shares Skills in chat, extract the complete `calle/` folder where
-its Skill creation or sharing workflow expects it. Present `calle/SKILL.md`
-with all bundled files through that workflow to return the **Add to my skills**
-card. Otherwise use the native importer, or attach the ZIP for manual import
-and report the import as pending.
-
+Use the format accepted by the host's native Skill installer.
 For installers with a separate subdirectory option, use
 `https://github.com/CALLE-AI/call-e-integrations` and select `skills/calle` with
 the host's supported subdirectory option. Verify the installed host's syntax
@@ -125,11 +115,24 @@ This directory URL points to the folder containing `SKILL.md`;
 an importer may not discover nested Skills from the repository root. Include
 `SKILL.md` and all bundled references when importing a folder or ZIP.
 
+For file-based imports or handoffs, use the
+[official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip)
+or its complete extracted folder. If the latest release is for another product,
+get `calle.zip` from the most recently published stable `skills/calle@<version>`
+entry in the [official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
+
+When the user must save the Skill and the host can share installable Skills in
+chat, give its built-in sharing workflow the complete `calle/` folder. If that
+workflow recognizes `calle/SKILL.md` as a Skill attachment, present it from the
+expected location with all bundled files. Return the host's native save card.
+For manual import, give the supported steps and matching link or file.
+If a save or import is pending, report what the user needs to do and stop there.
+
 Install only into a location selected for this Skill, preserving local changes.
-Reload or rediscover Skills and verify that the loaded name is `calle` and its
-version matches the intended source. Report save, load and connection status
-separately. An unclicked card means "awaiting save". Follow the account setup
-instructions below when the user asks to connect or use CALL-E.
+After the host confirms installation, reload or rediscover Skills. Verify that
+the loaded name is `calle` and its version matches the intended source.
+Report save, load and connection status separately. Follow the installed Skill
+for authorized account setup and read-only connection verification.
 
 The source is structured for skills.sh-compatible discovery. skills.sh is a
 distribution surface; it is not a runtime dependency or permission for the

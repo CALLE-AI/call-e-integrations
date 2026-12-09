@@ -49,9 +49,8 @@ For direct source installs, use the same user-level/global scope:
 npx skills add https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle -g -y --agent <agent>
 ```
 
-Follow the [calle guide](calle.md) to verify the installed Skill. When the
-user asks to connect or use CALL-E, the same guide covers interface selection
-and account setup.
+After installation, follow the [calle guide](calle.md) to verify the loaded
+Skill and complete authorized account setup.
 Business operations and updates use the host facilities described there.
 
 ### CLI Compatibility Skill
