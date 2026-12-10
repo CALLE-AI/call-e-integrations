@@ -14,6 +14,7 @@ Install CALL-E for me: https://raw.githubusercontent.com/CALLE-AI/call-e-integra
 For ChatGPT, Codex, or Dot, prefer the
 [official CALL-E app](./CALL-E-installation-guide.md#official-call-e-app-for-chatgpt-codex-and-dot)
 where supported.
+For Manus chat, use the [Manus Skill card instructions](./CALL-E-installation-guide.md#standalone-skill-for-manus).
 
 ## Manual Install Options
 
@@ -23,8 +24,9 @@ where supported.
 
 First identify the current host and confirm its target in the
 [Skills CLI supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help. If you cannot confirm the target or run the CLI, follow
-the [native Skill instructions](calle.md#install-the-source-or-zip).
+or available CLI help. **If your agent is missing from the list, try installing
+`calle` with your agent's own Skill installer or import interface.** Use that
+same method if CLI support is unclear or you cannot run the CLI.
 
 Prefer the Skills CLI when the host is supported,
 command execution is available, and Node.js with `npm` and `npx` is installed.
@@ -49,8 +51,12 @@ For direct source installs, use the same user-level/global scope:
 npx skills add https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle -g -y --agent <agent>
 ```
 
-After installation, follow the [calle guide](calle.md) to verify the loaded
-Skill and complete authorized account setup.
+For the agent's own installer, follow the
+[complete Skill-directory instructions](calle.md#install-the-source-or-zip)
+for its supported source format.
+
+Follow the [calle guide](calle.md) for complete source or ZIP installation,
+interface selection, account connection and loaded-identity verification.
 Business operations and updates use the host facilities described there.
 
 ### CLI Compatibility Skill

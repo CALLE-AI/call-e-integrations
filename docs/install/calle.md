@@ -78,11 +78,14 @@ results do not establish acceptance of the canonical `calle` artifact.
 
 ## Install the source or ZIP
 
+For Manus chat, follow the [Manus installation steps](./CALL-E-installation-guide.md#standalone-skill-for-manus).
+
 Identify the current host first. Prefer the Skills CLI when it supports that
 host and command execution is available. Confirm the target using the
 [upstream supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-or available CLI help. If you cannot confirm the target or run the CLI, use
-the native Skill instructions below.
+or available CLI help. **If your agent is missing from the list, try installing
+`calle` with your agent's own Skill installer or import interface.** Use that
+same method if CLI support is unclear or you cannot run the CLI.
 
 For a supported host, explicitly select the standalone `calle` entry from the
 official repository at user-level/global scope. The command requires Node.js
@@ -99,7 +102,8 @@ The [upstream skills commands](https://github.com/vercel-labs/skills/blob/main/d
 and [Skill directory guidance](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 describe repository discovery and local source installation.
 
-Use the format accepted by the host's native Skill installer.
+For the agent's own installer, use the format it accepts, such as a repository
+URL with subdirectory selection, a Skill directory URL, or a complete folder or ZIP.
 For installers with a separate subdirectory option, use
 `https://github.com/CALLE-AI/call-e-integrations` and select `skills/calle` with
 the host's supported subdirectory option. Verify the installed host's syntax
@@ -113,26 +117,15 @@ For an importer that accepts GitHub URLs of Skill directories, use the complete
 [`skills/calle/` directory](https://github.com/CALLE-AI/call-e-integrations/tree/main/skills/calle).
 This directory URL points to the folder containing `SKILL.md`;
 an importer may not discover nested Skills from the repository root. Include
-`SKILL.md` and all bundled references when importing a folder or ZIP.
-
-For file-based imports or handoffs, use the
-[official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip)
-or its complete extracted folder. If the latest release is for another product,
-get `calle.zip` from the most recently published stable `skills/calle@<version>`
-entry in the [official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
-
-When the user must save the Skill and the host can share installable Skills in
-chat, give its built-in sharing workflow the complete `calle/` folder. If that
-workflow recognizes `calle/SKILL.md` as a Skill attachment, present it from the
-expected location with all bundled files. Return the host's native save card.
-For manual import, give the supported steps and matching link or file.
-If a save or import is pending, report what the user needs to do and stop there.
+`SKILL.md` and all bundled references when importing a folder or ZIP. For a
+ZIP importer, use the [official calle.zip](https://github.com/CALLE-AI/call-e-integrations/releases/latest/download/calle.zip).
+If the latest release is for another product, get `calle.zip` from the most
+recently published stable `skills/calle@<version>` entry in the
+[official releases](https://github.com/CALLE-AI/call-e-integrations/releases).
 
 Install only into a location selected for this Skill, preserving local changes.
-After the host confirms installation, reload or rediscover Skills. Verify that
-the loaded name is `calle` and its version matches the intended source.
-Report save, load and connection status separately. Follow the installed Skill
-for authorized account setup and read-only connection verification.
+Reload or rediscover Skills and verify that the loaded name is `calle` and its
+version matches the intended source.
 
 The source is structured for skills.sh-compatible discovery. skills.sh is a
 distribution surface; it is not a runtime dependency or permission for the
